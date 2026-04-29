@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700;800;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#3d0026",
+                    "surface": "#0b1326",
+                    "surface-container-low": "#131b2e",
+                    "error": "#ffb4ab",
+                    "surface-container-highest": "#2d3449",
+                    "on-surface-variant": "#ccc3d8",
+                    "tertiary-fixed-dim": "#ffafd3",
+                    "background": "#0b1326",
+                    "on-tertiary": "#620040",
+                    "surface-container-high": "#222a3d",
+                    "on-secondary-container": "#00424e",
+                    "on-error-container": "#ffdad6",
+                    "surface-bright": "#31394d",
+                    "inverse-primary": "#732ee4",
+                    "surface-container": "#171f33",
+                    "secondary-fixed": "#acedff",
+                    "secondary-container": "#03b5d3",
+                    "inverse-surface": "#dae2fd",
+                    "primary-fixed": "#eaddff",
+                    "on-secondary-fixed": "#001f26",
+                    "surface-variant": "#2d3449",
+                    "primary-container": "#7c3aed",
+                    "secondary-fixed-dim": "#4cd7f6",
+                    "on-surface": "#dae2fd",
+                    "on-secondary-fixed-variant": "#004e5c",
+                    "primary": "#d2bbff",
+                    "tertiary": "#ffafd3",
+                    "tertiary-container": "#ae397b",
+                    "tertiary-fixed": "#ffd8e7",
+                    "on-primary-fixed": "#25005a",
+                    "on-error": "#690005",
+                    "on-primary": "#3f008e",
+                    "surface-tint": "#d2bbff",
+                    "inverse-on-surface": "#283044",
+                    "surface-container-lowest": "#060e20",
+                    "outline": "#958da1",
+                    "on-tertiary-container": "#ffdce9",
+                    "on-background": "#dae2fd",
+                    "outline-variant": "#4a4455",
+                    "error-container": "#93000a",
+                    "on-secondary": "#003640",
+                    "secondary": "#4cd7f6",
+                    "on-tertiary-fixed-variant": "#85145a",
+                    "on-primary-container": "#ede0ff",
+                    "surface-dim": "#0b1326",
+                    "on-primary-fixed-variant": "#5a00c6",
+                    "primary-fixed-dim": "#d2bbff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "md": "16px",
+                    "gutter": "20px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "xl": "40px",
+                    "sm": "8px",
+                    "unit": "4px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-xl": ["Spline Sans"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Spline Sans"],
+                    "headline-lg": ["Spline Sans"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background-color: rgba(11, 19, 38, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-modal {
+            background-color: rgba(11, 19, 38, 0.6);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(210, 187, 255, 0.3);
+        }
+        .ticket-stub {
+            position: relative;
+            background-color: rgba(11, 19, 38, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ticket-stub::after {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: #0b1326;
+            border-radius: 50%;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ticket-stub::before {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: #0b1326;
+            border-radius: 50%;
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-purple {
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 20px rgba(76, 215, 246, 0.3);
+        }
+        .pulse-pink {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .5; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary selection:text-on-secondary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 border-b border-white/10 bg-indigo-950/40 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(0,0,0,0.36)]">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-black text-white italic tracking-tighter">VIBE TICKETS</div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="font-['Spline_Sans'] uppercase tracking-wider text-sm font-bold text-slate-300 hover:text-white transition-colors" href="#">Discover</a>
+<a class="font-['Spline_Sans'] uppercase tracking-wider text-sm font-bold text-cyan-400 border-b-2 border-cyan-400 pb-1" href="#">Festivals</a>
+<a class="font-['Spline_Sans'] uppercase tracking-wider text-sm font-bold text-slate-300 hover:text-white transition-colors" href="#">Nightlife</a>
+<a class="font-['Spline_Sans'] uppercase tracking-wider text-sm font-bold text-slate-300 hover:text-white transition-colors" href="#">My Tickets</a>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden lg:flex items-center bg-white/5 rounded-full px-4 py-2 border border-white/10">
+<span class="material-symbols-outlined text-slate-400 text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm text-white placeholder-slate-500 ml-2 w-48" placeholder="Search events..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 hover:bg-white/5 rounded-full transition-all duration-300">
+<span class="material-symbols-outlined text-slate-300">shopping_cart</span>
+</button>
+<button class="p-2 hover:bg-white/5 rounded-full transition-all duration-300">
+<span class="material-symbols-outlined text-slate-300">account_circle</span>
+</button>
+<button class="ml-2 px-6 py-2 bg-primary-container text-white font-['Spline_Sans'] font-bold rounded-full hover:brightness-110 active:scale-95 duration-100 ease-in-out glow-purple">
+                        Join Now
+                    </button>
+</div>
+</div>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative h-[614px] md:h-[768px] w-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="dynamic low angle shot of a massive music festival stage with vibrant lasers, pyrotechnics, and a cheering crowd under a sunset sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_7LaaOALzy5oPwrfJf6KBiVmFDyigVYG3aI7mbADGUJvDm0QV5XORT_jmNwdqSSPQjocKuf8GqnADXqJvDMJBcD6yyaMmBpp_5vvhm3AfBIbVNecPqhHNk3w8Z_MDWmVxcN3etdD9LfTc2kOKzr-2z2RrVZF_AveKF2rNYZzBQGdbh-9Bok8Sg9KleTMfgBuxm-J0kBZLSY0BYvfNQVIHAN_WUNtr7ljtaUvt3fJcgn_zG1m5qGQJu7StOgdv2UWSJzFUbZMZJsXa"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full p-6 md:p-margin-desktop max-w-7xl mx-auto">
+<div class="flex items-center gap-sm mb-4">
+<span class="flex h-3 w-3 relative">
+<span class="pulse-pink absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-tertiary"></span>
+</span>
+<span class="text-tertiary font-label-md uppercase tracking-widest">Limited Tickets Remaining</span>
+</div>
+<h1 class="font-headline-xl text-white mb-4">SUMMER SOLSTICE MUSIC FESTIVAL</h1>
+<div class="flex flex-wrap gap-md text-slate-300 items-center">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary">calendar_today</span>
+<span class="font-label-md">JUNE 21-23, 2024</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary">schedule</span>
+<span class="font-label-md">DOORS AT 2:00 PM</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+<span class="font-label-md">ECHO CANYON AMPHITHEATER, AZ</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Content Area -->
+<div class="max-w-7xl mx-auto px-6 py-xl grid grid-cols-1 lg:grid-cols-12 gap-xl relative">
+<!-- Left Column: Details -->
+<div class="lg:col-span-8 space-y-xl">
+<!-- About Section -->
+<section>
+<h2 class="font-headline-lg text-white mb-md border-l-4 border-primary pl-4">About the Event</h2>
+<div class="glass-card p-lg rounded-xl">
+<p class="text-body-lg text-slate-300 leading-relaxed mb-md">
+                            Experience the magic of the longest day of the year at the Summer Solstice Music Festival. Set against the breathtaking backdrop of Echo Canyon, this three-day immersive experience blends high-energy electronic beats with soulful live performances.
+                        </p>
+<p class="text-body-md text-slate-400 leading-relaxed">
+                            Beyond the music, explore interactive art installations, holistic wellness workshops, and a curated marketplace featuring local artisans. Join thousands of dreamers as we celebrate the peak of summer under the desert stars.
+                        </p>
+</div>
+</section>
+<!-- Lineup Section -->
+<section>
+<div class="flex justify-between items-end mb-md">
+<h2 class="font-headline-lg text-white border-l-4 border-secondary pl-4">The Lineup</h2>
+<a class="text-secondary font-label-md hover:underline" href="#">View Full Schedule</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Artist Card 1 -->
+<div class="group relative aspect-[4/5] overflow-hidden rounded-xl glass-card">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="dramatic portrait of a dj performing in a dark club with blue neon highlights and smoke" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0ofeYEYzpDZhOTCN-XG8AK4d4sOBrc_ICVftVuVAm3oRimgifoEmKBCjyzvYblUWJzNRIWi513WJLo2T0mcJjREN9-IJQlnyo9o2T4gf03ZdoFsDmr2fb0sBNmJ5W3IEUV0mmmRmM1h7_ceeI0qq2g7tHlwA8qLv9K-HGg5Qur1a1Y1lprYuhJ1J0vx6uEI8swlCv4nyMf1hKK_ttt_7fTgY6437jvmSdGVV46sjZ-svFshagxJdNa8DNx4JdIlxSCXWGNpGBmIIC"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-lg">
+<span class="bg-primary/20 text-primary border border-primary/30 px-3 py-1 rounded-full text-xs font-bold uppercase mb-2 inline-block">Headliner</span>
+<h3 class="font-headline-md text-white">NEON VELOCITY</h3>
+<p class="text-secondary font-label-md">FRIDAY • 11:00 PM</p>
+</div>
+</div>
+<!-- Artist Card 2 -->
+<div class="group relative aspect-[4/5] overflow-hidden rounded-xl glass-card">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="female singer performing with a microphone on a stage with purple and pink stage lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcXqKeY-GCF3l9qnIVDq0VIs1We89ncrR7JJAGLIqPnvddFGxf3kubbJ_n2F-ZFcOiHh71r-CjONjQUlzWmSwMX0meO34AEvW8AFYK4zDDeQFUqUWEjWuzeHVGf5LiNrkOaXGB6kFASCZQg6r-qO0mJpuVtavRq0I0cLIb5OwUvnFRvhwVHJcjrDdlt4XJFX0xnSAxfQTY5M-5FsIjvuqx1z5Q6UhmEDpQnNbeKeDQlwelyfEqOeR8-yiEns7SmTUzEHKXn8DtKvb0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-lg">
+<span class="bg-secondary/20 text-secondary border border-secondary/30 px-3 py-1 rounded-full text-xs font-bold uppercase mb-2 inline-block">Main Stage</span>
+<h3 class="font-headline-md text-white">LUNAR ECLIPSE</h3>
+<p class="text-secondary font-label-md">SATURDAY • 9:30 PM</p>
+</div>
+</div>
+</div>
+<!-- Secondary Lineup Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-sm mt-md">
+<div class="glass-card p-md rounded-lg text-center group cursor-pointer hover:border-primary/50 transition-all">
+<p class="text-white font-bold text-sm">COSMIC DUST</p>
+<p class="text-slate-500 text-xs">Synthwave</p>
+</div>
+<div class="glass-card p-md rounded-lg text-center group cursor-pointer hover:border-primary/50 transition-all">
+<p class="text-white font-bold text-sm">VIBE MASTER</p>
+<p class="text-slate-500 text-xs">Deep House</p>
+</div>
+<div class="glass-card p-md rounded-lg text-center group cursor-pointer hover:border-primary/50 transition-all">
+<p class="text-white font-bold text-sm">SOLAR FLARE</p>
+<p class="text-slate-500 text-xs">Indie Pop</p>
+</div>
+<div class="glass-card p-md rounded-lg text-center group cursor-pointer hover:border-primary/50 transition-all">
+<p class="text-white font-bold text-sm">THE ECHOES</p>
+<p class="text-slate-500 text-xs">Psychedelic Rock</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Sticky Sidebar -->
+<aside class="lg:col-span-4">
+<div class="sticky top-24 space-y-lg">
+<div class="ticket-stub p-lg rounded-xl overflow-hidden">
+<h4 class="font-headline-md text-white mb-md">Ticket Summary</h4>
+<div class="space-y-md mb-lg">
+<div class="flex justify-between items-center text-slate-300">
+<span class="font-body-md">GA 3-Day Pass</span>
+<span class="text-white font-bold">$249.00</span>
+</div>
+<div class="flex justify-between items-center text-slate-300">
+<span class="font-body-md">Service Fee</span>
+<span class="text-white font-bold">$12.50</span>
+</div>
+<div class="border-t border-white/10 pt-md mt-md flex justify-between items-center">
+<span class="text-slate-100 font-bold">Total</span>
+<span class="text-secondary font-headline-md">$261.50</span>
+</div>
+</div>
+<div class="space-y-sm">
+<button class="w-full py-4 bg-primary-container text-white font-headline-md rounded-xl hover:brightness-110 transition-all glow-purple active:scale-95">
+                                Get Tickets
+                            </button>
+<button class="w-full py-3 border border-secondary text-secondary font-label-md rounded-xl hover:bg-secondary/10 transition-all">
+                                Payment Plans Available
+                            </button>
+</div>
+<p class="text-center text-slate-500 text-xs mt-lg">
+                            Prices increase June 1st. <br/> All sales are final.
+                        </p>
+</div>
+<!-- Venue Info Card -->
+<div class="glass-card p-lg rounded-xl">
+<h4 class="font-label-md text-white uppercase tracking-widest mb-md">Venue Location</h4>
+<div class="rounded-lg overflow-hidden h-40 mb-md">
+<img class="w-full h-full object-cover grayscale opacity-60" data-alt="stylized dark map with neon highlighted roads and landmarks" data-location="Echo Canyon, Arizona" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIL0RnmGwnIAZjyW2iPtr3Wkq_cGcYyt_fRVP3HkoNhxXpBUHPaGq_FQZCExCa_wPfS0wuB_fg1uiFDv56-kOe9bjKPmHvMmUNJAk35NWi9RsPTPl2Ahx-AKQwfbD5kkHo0q8GjeRPf6nzPI0SUIoHGM6UBNUlqb-hGNR38_FD8g3ipeghUtMoJl4q72ExQoe088onfAkwav9yj4mqwUgfC34_4Wq4w-AStMzQclhY2USRQs8c4ZApgm2mr_lbsDjHO8yjbxGD_4vs"/>
+</div>
+<p class="text-white font-bold mb-xs">Echo Canyon Amphitheater</p>
+<p class="text-slate-400 text-sm">1200 Canyon View Rd, <br/>Sedona, AZ 86336</p>
+<a class="inline-flex items-center gap-xs text-secondary text-sm font-bold mt-md hover:gap-sm transition-all" href="#">
+                            Get Directions <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-black w-full py-12 px-6 mt-xl border-t border-white/5">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:flex lg:justify-between items-center max-w-7xl mx-auto">
+<div class="mb-lg lg:mb-0">
+<div class="text-lg font-black text-slate-300 uppercase italic mb-2">VIBE TICKETS</div>
+<p class="font-['Spline_Sans'] text-xs font-medium tracking-normal text-slate-500">© 2024 VIBE TICKETS. LIVE THE KINETIC ENERGY.</p>
+</div>
+<div class="flex flex-wrap gap-lg">
+<a class="font-['Spline_Sans'] text-xs font-medium tracking-normal text-slate-500 hover:text-cyan-400 transition-colors hover:translate-x-1 duration-200" href="#">Terms of Service</a>
+<a class="font-['Spline_Sans'] text-xs font-medium tracking-normal text-slate-500 hover:text-cyan-400 transition-colors hover:translate-x-1 duration-200" href="#">Privacy Policy</a>
+<a class="font-['Spline_Sans'] text-xs font-medium tracking-normal text-slate-500 hover:text-cyan-400 transition-colors hover:translate-x-1 duration-200" href="#">Support Center</a>
+<a class="font-['Spline_Sans'] text-xs font-medium tracking-normal text-slate-500 hover:text-cyan-400 transition-colors hover:translate-x-1 duration-200" href="#">Partner Portal</a>
+</div>
+<div class="mt-lg lg:mt-0 flex gap-md">
+<span class="material-symbols-outlined text-slate-500 hover:text-white cursor-pointer transition-colors">social_leaderboard</span>
+<span class="material-symbols-outlined text-slate-500 hover:text-white cursor-pointer transition-colors">brand_awareness</span>
+<span class="material-symbols-outlined text-slate-500 hover:text-white cursor-pointer transition-colors">movie</span>
+</div>
+</div>
+</footer>
+</body></html>

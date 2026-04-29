@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700;800;900&amp;family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-tertiary-fixed": "#3d0026",
+                "surface": "#0b1326",
+                "surface-container-low": "#131b2e",
+                "error": "#ffb4ab",
+                "surface-container-highest": "#2d3449",
+                "on-surface-variant": "#ccc3d8",
+                "tertiary-fixed-dim": "#ffafd3",
+                "background": "#0b1326",
+                "on-tertiary": "#620040",
+                "surface-container-high": "#222a3d",
+                "on-secondary-container": "#00424e",
+                "on-error-container": "#ffdad6",
+                "surface-bright": "#31394d",
+                "inverse-primary": "#732ee4",
+                "surface-container": "#171f33",
+                "secondary-fixed": "#acedff",
+                "secondary-container": "#03b5d3",
+                "inverse-surface": "#dae2fd",
+                "primary-fixed": "#eaddff",
+                "on-secondary-fixed": "#001f26",
+                "surface-variant": "#2d3449",
+                "primary-container": "#7c3aed",
+                "secondary-fixed-dim": "#4cd7f6",
+                "on-surface": "#dae2fd",
+                "on-secondary-fixed-variant": "#004e5c",
+                "primary": "#d2bbff",
+                "tertiary": "#ffafd3",
+                "tertiary-container": "#ae397b",
+                "tertiary-fixed": "#ffd8e7",
+                "on-primary-fixed": "#25005a",
+                "on-error": "#690005",
+                "on-primary": "#3f008e",
+                "surface-tint": "#d2bbff",
+                "inverse-on-surface": "#283044",
+                "surface-container-lowest": "#060e20",
+                "outline": "#958da1",
+                "on-tertiary-container": "#ffdce9",
+                "on-background": "#dae2fd",
+                "outline-variant": "#4a4455",
+                "error-container": "#93000a",
+                "on-secondary": "#003640",
+                "secondary": "#4cd7f6",
+                "on-tertiary-fixed-variant": "#85145a",
+                "on-primary-container": "#ede0ff",
+                "surface-dim": "#0b1326",
+                "on-primary-fixed-variant": "#5a00c6",
+                "primary-fixed-dim": "#d2bbff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "margin-mobile": "16px",
+                "md": "16px",
+                "gutter": "20px",
+                "xs": "4px",
+                "lg": "24px",
+                "xl": "40px",
+                "sm": "8px",
+                "unit": "4px",
+                "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                "body-md": ["Inter"],
+                "label-md": ["Inter"],
+                "headline-xl": ["Spline Sans"],
+                "body-lg": ["Inter"],
+                "headline-md": ["Spline Sans"],
+                "headline-lg": ["Spline Sans"]
+            },
+            "fontSize": {
+                "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(19, 27, 46, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-glow-purple:hover {
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+        }
+        .neon-glow-cyan:hover {
+            box-shadow: 0 0 20px rgba(76, 215, 246, 0.4);
+        }
+        .ticket-stub-path {
+            clip-path: polygon(0% 0%, 100% 0%, 100% 70%, 95% 75%, 100% 80%, 100% 100%, 0% 100%, 0% 80%, 5% 75%, 0% 70%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col selection:bg-secondary selection:text-on-secondary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 border-b border-white/10 bg-indigo-950/40 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(0,0,0,0.36)]">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-black text-white italic tracking-tighter">VIBE TICKETS</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-['Spline_Sans'] uppercase tracking-wider text-sm font-bold text-cyan-400 border-b-2 border-cyan-400 pb-1" href="#">Discover</a>
+<a class="font-['Spline_Sans'] uppercase tracking-wider text-sm font-bold text-slate-300 hover:text-white transition-colors" href="#">Festivals</a>
+<a class="font-['Spline_Sans'] uppercase tracking-wider text-sm font-bold text-slate-300 hover:text-white transition-colors" href="#">Nightlife</a>
+<a class="font-['Spline_Sans'] uppercase tracking-wider text-sm font-bold text-slate-300 hover:text-white transition-colors" href="#">My Tickets</a>
+</div>
+<div class="flex items-center space-x-4">
+<div class="hidden lg:flex items-center bg-white/5 border border-white/10 rounded-full px-4 py-1.5 focus-within:border-secondary transition-all">
+<span class="material-symbols-outlined text-sm text-slate-400 mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 text-white placeholder-slate-500" placeholder="Search events..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-slate-300 hover:text-white transition-all">shopping_cart</button>
+<button class="material-symbols-outlined text-slate-300 hover:text-white transition-all">account_circle</button>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-md text-label-md hover:brightness-110 active:scale-95 transition-all">Join Now</button>
+</div>
+</div>
+</nav>
+<main class="flex-grow pt-20">
+<!-- Hero Section -->
+<section class="relative h-[870px] w-full overflow-hidden flex items-center px-6">
+<div class="absolute inset-0 z-0">
+<img alt="Featured Concert" class="w-full h-full object-cover" data-alt="Cinematic shot of a massive outdoor music festival at night with vibrant laser lights, purple smoke, and a silhouetted crowd" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbWY-KNk4c0nGQeAvevmEu0Lfz1_WjSuImR06F2L4N6vjAjytzDcgX_j3ngruRZRC8Wx6T90NcM1UfDax99Gpk_Ix7HSWaPzSfUigZNisNYbs-E8i_YDxpQ-WutwZRfE8AAhyCZJg-2gGAXgyLLdbZzkrzd80csejrY-XnunpeAisPdWQ32eZLR1jU4o_XOSoSnNH27A_uJ7UjbBOX8ED8dFNgyonFBq86SZGTE_3tLypRcHnEd40IlWA8mFm2_6K3MuKkJLpfSWDQ"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/60 to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto w-full">
+<div class="max-w-2xl space-y-6">
+<div class="inline-flex items-center px-3 py-1 rounded-full bg-tertiary-container/30 border border-tertiary/30 text-tertiary text-xs font-bold uppercase tracking-widest">
+<span class="relative flex h-2 w-2 mr-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</span>
+                        Live Now: Kinetic Festival 2024
+                    </div>
+<h1 class="font-headline-xl text-headline-xl text-white">Feel the Pulse of <br/><span class="text-secondary italic">Every Beat.</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">Unlock exclusive access to the world's most electrifying performances, underground clubs, and immersive festivals.</p>
+<div class="flex flex-col sm:flex-row gap-4 pt-4">
+<div class="relative flex-grow max-w-md">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-secondary">search</span>
+</div>
+<input class="w-full bg-surface-container-low/80 backdrop-blur-md border border-white/10 rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-secondary focus:border-transparent text-white placeholder-slate-400" placeholder="Find your next vibe..." type="text"/>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-8 py-4 rounded-xl font-label-md text-label-md flex items-center justify-center gap-2 neon-glow-cyan transition-all">
+                            Explore All <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Category Filters -->
+<section class="max-w-7xl mx-auto px-6 -mt-12 relative z-20">
+<div class="flex flex-wrap gap-4 overflow-x-auto pb-4 scrollbar-hide">
+<button class="glass-card px-8 py-4 rounded-2xl flex items-center gap-3 border-secondary/40 text-secondary">
+<span class="material-symbols-outlined">music_note</span>
+<span class="font-label-md">Music</span>
+</button>
+<button class="glass-card px-8 py-4 rounded-2xl flex items-center gap-3 hover:border-secondary/40 transition-all">
+<span class="material-symbols-outlined">festival</span>
+<span class="font-label-md">Festivals</span>
+</button>
+<button class="glass-card px-8 py-4 rounded-2xl flex items-center gap-3 hover:border-secondary/40 transition-all">
+<span class="material-symbols-outlined">memory</span>
+<span class="font-label-md">Tech</span>
+</button>
+<button class="glass-card px-8 py-4 rounded-2xl flex items-center gap-3 hover:border-secondary/40 transition-all">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="font-label-md">Sports</span>
+</button>
+<button class="glass-card px-8 py-4 rounded-2xl flex items-center gap-3 hover:border-secondary/40 transition-all">
+<span class="material-symbols-outlined">nightlife</span>
+<span class="font-label-md">Nightlife</span>
+</button>
+</div>
+</section>
+<!-- Trending Now -->
+<section class="max-w-7xl mx-auto px-6 py-20">
+<div class="flex justify-between items-end mb-10">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-white mb-2">Trending Now</h2>
+<p class="text-on-surface-variant font-body-md">The hottest tickets in town, selling fast.</p>
+</div>
+<button class="text-secondary font-label-md flex items-center gap-1 hover:gap-2 transition-all">
+                    View all trending <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Trending Card 1 -->
+<div class="glass-card rounded-2xl overflow-hidden group cursor-pointer">
+<div class="relative h-64">
+<img alt="Neon Pulse" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Dynamic shot of a DJ performing at a club with neon pink and cyan lights reflecting off glossy surfaces" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW0pZZcc7tX0VodnLd3sWnhuyp-B09JUYxme3WMGzAin9XIEoJPQDRuLzX_3JoEibePrRuCKhm5E78xUadFfqWfX4TaGmyL94VhMUFGBAxH6-8mvwsml4qK8cbWMN7hTNj4_u5BtZvIeVQBGSOX1ii3mGZ8CcdU-lN8z5kd3Ic_18U52-oAgwSrgkeHWLyDPPYjxy4LpWpLenf6kNQjEgao8xc0wTTLj9U8Qzsqtlxf3jTb0V7IQCRTKVnb4uUyUz3TDn2vtSoYUrs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<div class="absolute top-4 left-4 bg-secondary-container/90 text-on-secondary-container px-3 py-1 rounded-lg text-xs font-bold uppercase">Trending</div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div>
+<p class="text-xs text-secondary font-bold uppercase tracking-widest">Oct 24 • 9:00 PM</p>
+<h3 class="font-headline-md text-headline-md text-white mt-1">Neon Pulse: Underground</h3>
+</div>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 text-on-surface-variant text-sm mb-4">
+<span class="material-symbols-outlined text-xs">location_on</span>
+                            The Void District, Berlin
+                        </div>
+<div class="flex justify-between items-center">
+<div class="text-white">
+<span class="text-xs text-slate-400">From</span>
+<span class="font-headline-md text-white block">€45.00</span>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-xl font-label-md neon-glow-purple transition-all">Buy Ticket</button>
+</div>
+</div>
+</div>
+<!-- Trending Card 2 -->
+<div class="glass-card rounded-2xl overflow-hidden group cursor-pointer">
+<div class="relative h-64">
+<img alt="Celestial Waves" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Cinematic wide shot of a dreamlike music stage with floating light orbs and ethereal blue atmospheric lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa2Uqs6DbitPOfu2cfPF2zI1qa9gthULvpsPICfvgGhC-qF9YxdrNaizTOwR8MWcJQs2TSrtb--FDbdSitthsgNjiq4pf7UqSpQ75LDk9ubvMJ-SxDlvKbtio0P9bXDcDHcBL2cIbDJ1Ji5KtYbPpFqFutyDw9uPH6LN0NP6Xd-gLALOT0rBLhJoBe3_hDLJs7nNNPA5cC01y-VX9t21W5qnALzkrr_Kf06PCaC3ptmPaVhj3OEoyhjRMJiFG7vhyPMgrLUshZIPdB"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<div class="absolute top-4 left-4 bg-tertiary-container/90 text-on-tertiary-container px-3 py-1 rounded-lg text-xs font-bold uppercase">Selling Fast</div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div>
+<p class="text-xs text-secondary font-bold uppercase tracking-widest">Nov 02 • 7:30 PM</p>
+<h3 class="font-headline-md text-headline-md text-white mt-1">Celestial Waves</h3>
+</div>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 text-on-surface-variant text-sm mb-4">
+<span class="material-symbols-outlined text-xs">location_on</span>
+                            Sphere Arena, London
+                        </div>
+<div class="flex justify-between items-center">
+<div class="text-white">
+<span class="text-xs text-slate-400">From</span>
+<span class="font-headline-md text-white block">£82.50</span>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-xl font-label-md neon-glow-purple transition-all">Buy Ticket</button>
+</div>
+</div>
+</div>
+<!-- Trending Card 3 -->
+<div class="glass-card rounded-2xl overflow-hidden group cursor-pointer">
+<div class="relative h-64">
+<img alt="Synthetica 3000" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A futuristic rave scene with laser beams cutting through a dark room filled with energetic young people" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrqvTJIJ5VY3Zwo5sm90OBho5RpwVqGONDxnzDTXAjB1SG6IKlBwPvm-4IAqMEbtwXWYZFPdnQGab9pLTjApcN7OWlmBqPEn7YDl-M9wJHNlsRmoVfPv5hHcfoMf-mKtX2hWPyapVjeeq9FCpdUgS70j051BTIk9wAsAvxpumwyrN2s3JjW8gMsQiC5hoKIFCQPeOb5gxC_YqL9bjLCChZArH0qQq93DByfmT7KWL7eJHUmqPCOPpRC0bCnFN2JV_5SMJo8sfhIofz"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<div class="absolute top-4 left-4 bg-secondary-container/90 text-on-secondary-container px-3 py-1 rounded-lg text-xs font-bold uppercase">New Release</div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div>
+<p class="text-xs text-secondary font-bold uppercase tracking-widest">Dec 15 • 10:00 PM</p>
+<h3 class="font-headline-md text-headline-md text-white mt-1">Synthetica 3000</h3>
+</div>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 text-on-surface-variant text-sm mb-4">
+<span class="material-symbols-outlined text-xs">location_on</span>
+                            MegaDome, Tokyo
+                        </div>
+<div class="flex justify-between items-center">
+<div class="text-white">
+<span class="text-xs text-slate-400">From</span>
+<span class="font-headline-md text-white block">¥12,000</span>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-xl font-label-md neon-glow-purple transition-all">Buy Ticket</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Coming Up Soon (Asymmetric Bento Grid) -->
+<section class="max-w-7xl mx-auto px-6 py-20 border-t border-white/5">
+<h2 class="font-headline-lg text-headline-lg text-white mb-10">Coming Up Soon</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-6 h-auto md:h-[600px]">
+<!-- Main Featured Upcoming -->
+<div class="md:col-span-2 md:row-span-2 glass-card rounded-3xl overflow-hidden relative group">
+<img alt="Main Upcoming" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Dramatic close-up of a live performance with golden sparklers and stage fog creating a magical atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDYkcybWJJAG1Rkf3xP1Klqan028SmRlkMx500RENTHrbDCt1Dmyvj0TvhcQ_60Py9QwSQJlphlWZG99rK29ILPiY_Txp9QqoPeG7QLyWHlznpaoIRKgnrc9DSbpvmdePhztXUjEhSOCWZSJhEYUa-GGYL7BjRzqoR_LJtcC1XsWUpeHL0FV0Elhfvo58AobU2RWv48LkNJVKWAeFCQjwjXKEdvVSL7iZc7aIL3d5egwbUaYfhupNZyef6JbjOkZ5ZUTmz-fYoasHQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<div class="flex items-center gap-3 mb-4">
+<div class="bg-white/20 backdrop-blur-md px-3 py-1 rounded-lg text-white font-bold text-lg text-center">
+<span class="block leading-none">28</span>
+<span class="text-[10px] uppercase">Oct</span>
+</div>
+<div>
+<h3 class="font-headline-lg text-white leading-tight">Afterglow World Tour</h3>
+<p class="text-slate-300 text-sm">Metropolis Arena • 5,000 Seats Remaining</p>
+</div>
+</div>
+<button class="w-full bg-white text-black py-4 rounded-2xl font-label-md hover:bg-secondary transition-all">Pre-register Now</button>
+</div>
+</div>
+<!-- Secondary 1 -->
+<div class="md:col-span-2 glass-card rounded-3xl overflow-hidden relative group">
+<img alt="Jazz Night" class="absolute inset-0 w-full h-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-105" data-alt="Moody jazz club interior with warm low lighting and a vintage saxophone on a stool" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhuPQyQyxG0cxvzxHQ2oRHHrsGDDVR5k0URxEAzrtlz0B-JsMcEVSUPFNiGF0U09Qt7iM7yg0p0n3E4GmngEwJxwTW-GNvlW1kyALOSVoXYxuAo4agnr_otsIqxhCtOfwvY05AOlU9ORBHpHzvTzleP5vc-lDJ_Bmrg2I8uaU7uRfCqnltrZnG4tDEVJ-8FTvjSL-GI9SNkJ5WQu0bHTDHicRyx5BLJshEysUzDzTdssK7_J6kBFlI2Cx6EN2yhwqQr5epQJzAVUUj"/>
+<div class="absolute inset-0 bg-gradient-to-l from-black/80 to-transparent"></div>
+<div class="relative h-full flex flex-col justify-center items-end p-8 text-right">
+<h4 class="font-headline-md text-white">Midnight Soul Sessions</h4>
+<p class="text-secondary font-bold text-sm mb-4">Oct 30 • 11:30 PM</p>
+<button class="border border-white/20 hover:border-white px-6 py-2 rounded-xl text-sm transition-all">Remind Me</button>
+</div>
+</div>
+<!-- Secondary 2 -->
+<div class="md:col-span-1 glass-card rounded-3xl overflow-hidden relative group">
+<img alt="Acoustic" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500" data-alt="Intimate acoustic concert setting with hanging Edison bulbs and warm wooden textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWCNXVZciWuFC-j9Y7p89g1kH2q4y4XIzkOaV3Q18tznYuRxqBvZlZapOOucUtEk0aOTn6jWzlH1FCKKcJaBYpBn8CzKK0gJxiF36lOUG5hcP6FDh8XTowKIV1mNFKZ1v-nh2Db2ZKsp7G_DC0D5fc9htoXZqdWnuymGhaCLNI5ATUOli2Y5Sk6AszEfvOJHQrYO_c1d-eyj-KTQh2C8XdTXEKCLvaVzzBL_JKBsFXP0tkkznOqyzWGWVqUMTW-b1cZ0Y9SjtkFOn8"/>
+<div class="absolute inset-0 flex flex-col justify-end p-6">
+<h4 class="text-white font-bold">Unplugged Rooftop</h4>
+<p class="text-slate-400 text-xs mt-1">Los Angeles, CA</p>
+</div>
+</div>
+<!-- Secondary 3 -->
+<div class="md:col-span-1 glass-card rounded-3xl overflow-hidden relative group">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/20 to-primary/20"></div>
+<div class="relative h-full flex flex-col justify-center items-center p-6 text-center">
+<span class="material-symbols-outlined text-4xl text-secondary mb-2">confirmation_number</span>
+<h4 class="text-white font-bold leading-tight">VIBE Pass 2025</h4>
+<p class="text-slate-400 text-xs mt-2">Unlimited festival access. Early bird open.</p>
+<button class="mt-4 text-xs font-bold text-secondary border-b border-secondary/40 pb-0.5">Learn more</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-6 mt-auto bg-black border-t border-white/5">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:flex lg:justify-between items-center max-w-7xl mx-auto gap-8">
+<div class="space-y-4">
+<div class="text-lg font-black text-slate-300">VIBE TICKETS</div>
+<p class="font-['Spline_Sans'] text-xs font-medium tracking-normal text-slate-500 max-w-xs">
+                    © 2024 VIBE TICKETS. LIVE THE KINETIC ENERGY.
+                </p>
+</div>
+<div class="flex flex-wrap gap-x-8 gap-y-4">
+<a class="font-['Spline_Sans'] text-xs font-medium tracking-normal text-slate-500 hover:text-cyan-400 transition-colors hover:translate-x-1 duration-200" href="#">Terms of Service</a>
+<a class="font-['Spline_Sans'] text-xs font-medium tracking-normal text-slate-500 hover:text-cyan-400 transition-colors hover:translate-x-1 duration-200" href="#">Privacy Policy</a>
+<a class="font-['Spline_Sans'] text-xs font-medium tracking-normal text-slate-500 hover:text-cyan-400 transition-colors hover:translate-x-1 duration-200" href="#">Support Center</a>
+<a class="font-['Spline_Sans'] text-xs font-medium tracking-normal text-slate-500 hover:text-cyan-400 transition-colors hover:translate-x-1 duration-200" href="#">Partner Portal</a>
+</div>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-secondary/20 transition-all" href="#">
+<span class="material-symbols-outlined text-slate-400">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-secondary/20 transition-all" href="#">
+<span class="material-symbols-outlined text-slate-400">share</span>
+</a>
+</div>
+</div>
+</footer>
+<!-- FAB for mobile mainly -->
+<div class="fixed bottom-8 right-8 z-40 md:hidden">
+<button class="w-14 h-14 rounded-full bg-secondary shadow-lg shadow-secondary/40 flex items-center justify-center text-on-secondary active:scale-90 transition-all">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</body></html>
